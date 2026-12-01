@@ -1,3 +1,17 @@
+# v1.8.1 — Günlük Quiz Havuzu (Aralık 2026 & Ocak 2027)
+
+## 📅 İçerik
+- `content.json` içindeki `dailyQuiz` havuzuna **2026-12** ve **2027-01** anahtarları eklendi
+- Her iki ay için mevcut **120 soru** kullanılıyor (kod/quiz mekaniği değişmedi)
+- İçerik sürümü `_version` 16 → **17**
+
+## ⚠️ Not
+- Bu düzeltme yalnızca içerik dosyasındadır; günlük quiz ekranı ve seçim mantığı değiştirilmedi.
+- **Şubat 2027** ve sonrası için yeni ay anahtarı eklenmesi gerekir.
+- Sürüm 1.8.1 (versionCode 23)
+
+---
+
 # v1.8.0 — Strateji & Karakter
 
 ## 🎯 Ayın hedefi
