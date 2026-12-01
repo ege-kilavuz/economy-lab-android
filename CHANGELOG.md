@@ -1,3 +1,24 @@
+# v1.9.0 — Günlük Quiz GitHub Pages'te
+
+## 🌐 Uzak kaynak
+- Günlük quiz soruları artık **GitHub Pages** üzerinden çekiliyor: `docs/daily_quiz.json`
+- Uygulama açılışta veriyi çeker, cihazda `daily_quiz.json` olarak önbelleğe alır
+- İnternet yoksa **son önbellek**, o da yoksa **APK içindeki yedek** kullanılır
+- Uzak veri, APK içindeki aylarla birleştirilir; yeni aylar APK güncellemeden eklenebilir
+
+## 🐞 Düzeltmeler
+- “Kullanılan soru” filtresindeki `|| true` hatası kaldırıldı; ay içinde görülen sorular tekrar seçilmiyor
+- Havuz boşken boş ekran yerine **yükleniyor / soru bulunamadı / tekrar dene** durumları gösteriliyor
+- Sorular başladıktan sonra sabitleniyor; arka plan güncellemesi oturumu bozmuyor
+
+## 🛠️ Bakım
+- `docs/index.html`: GitHub Pages tanıtım sayfası
+- `tools/build_daily_quiz.py`: `content.json` → `docs/daily_quiz.json` üretici
+- 6 yeni test (payload ayrıştırma + soru seçimi), toplam **53 test**
+- Sürüm 1.9.0 (versionCode 24)
+
+---
+
 # v1.8.1 — Günlük Quiz Havuzu (Aralık 2026 & Ocak 2027)
 
 ## 📅 İçerik

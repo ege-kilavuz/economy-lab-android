@@ -5,7 +5,7 @@
     <img src="https://img.shields.io/badge/Kotlin-2.1.0-purple?logo=kotlin" alt="Kotlin" />
     <img src="https://img.shields.io/badge/Compose-BOM_2025.01-blue?logo=jetpackcompose" alt="Compose" />
     <img src="https://img.shields.io/badge/API-24%2B-brightgreen" alt="API" />
-    <img src="https://img.shields.io/badge/sürüm-1.8.1-orange" alt="Version" />
+    <img src="https://img.shields.io/badge/sürüm-1.9.0-orange" alt="Version" />
     <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="License" />
   </p>
 </div>
@@ -64,6 +64,13 @@ Türkiye'de yeni mezun bir gencin ilk maaş ayını 30 bölümde yaşa:
 - 📓 **Karar günlüğü** — Verdiğin her karar ve sonucu kayıt altında
 - 🎭 **Çoklu final** — Borç sarmalı, yatırımcı, kariyer, dengeli hayat ve daha fazlası
 - 🏅 **Final koleksiyonu** — Gördüğün sonları kalıcı olarak topla
+
+### 🌟 Günlük Quiz
+
+- Sorular **GitHub Pages** üzerinden çekilir: `docs/daily_quiz.json`
+- Cihazda önbellek + APK içi yedek; internet yoksa son önbellek kullanılır
+- Her gün 5 soru; ay içinde kullanılan sorular tekrar seçilmez
+- Yeni ay eklemek için `content.json` güncellenir, `tools/build_daily_quiz.py` çalıştırılır
 
 ### 🏛️ Simülasyonlar (4 Adet)
 
