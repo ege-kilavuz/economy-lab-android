@@ -96,7 +96,7 @@ class UpdateManager(private val context: Context) {
         private const val KEY_LAST_CHECK = "last_check"
         private const val KEY_LAST_INFO = "last_info"
         private const val KEY_SKIPPED_VERSION = "skipped_version"
-        private const val CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000L
+        private const val CHECK_INTERVAL_MS = 15 * 60 * 1000L
         private const val RELEASES_URL =
             "https://api.github.com/repos/ege-kilavuz/economy-lab-android/releases/latest"
     }

@@ -31,7 +31,9 @@ fun HomeScreen(
     content: JsonContent,
     onCategoryClick: (String) -> Unit,
     onDailyQuizClick: (() -> Unit)? = null,
-    onStatsClick: (() -> Unit)? = null
+    onStatsClick: (() -> Unit)? = null,
+    currentVersion: String = "",
+    onCheckUpdates: (() -> Unit)? = null
 ) {
     var searchQuery by remember { mutableStateOf("") }
 
@@ -70,6 +72,18 @@ fun HomeScreen(
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.weight(1f)
             )
+            if (onCheckUpdates != null) {
+                IconButton(
+                    onClick = onCheckUpdates,
+                    modifier = Modifier.size(32.dp)
+                ) {
+                    Text(
+                        "🔄",
+                        fontSize = 14.sp
+                    )
+                }
+                Spacer(Modifier.width(2.dp))
+            }
             if (onStatsClick != null) {
                 FilledTonalButton(
                     onClick = onStatsClick,

@@ -11,8 +11,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -54,9 +57,17 @@ fun AppNavigation() {
     val soundManager = remember { SoundManager(context) }
     val content = remember { ContentLoader.load(context) }
     val updateVm: UpdateViewModel = viewModel()
+    val lifecycleOwner = LocalLifecycleOwner.current
 
-    LaunchedEffect(Unit) {
-        updateVm.check(force = false)
+    // Uygulama her öne geldiğinde güncelleme kontrolü (15 dk önbellekli)
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                updateVm.check(force = false)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     // Content update check
@@ -139,7 +150,9 @@ fun AppNavigation() {
                         content = content,
                         onCategoryClick = { navController.navigate("category/$it") },
                         onDailyQuizClick = { navController.navigate("daily-quiz") },
-                        onStatsClick = { navController.navigate("stats") }
+                        onStatsClick = { navController.navigate("stats") },
+                        currentVersion = updateVm.currentVersion,
+                        onCheckUpdates = { updateVm.check(force = true) }
                     )
                 }
             }

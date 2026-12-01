@@ -1,3 +1,19 @@
+# v1.9.1 — Otomatik Güncelleme Kontrolü Düzeltmesi
+
+## 🔄 Güncelleme
+- Kontrol artık yalnızca ilk açılışta değil, **uygulama her öne geldiğinde (ON_RESUME)** yapılıyor
+- Kontrol önbelleği **6 saatten 15 dakikaya** indirildi
+- **Ana sayfaya 🔄 Güncelleme Kontrol Et** düğmesi eklendi (İstatistikler’deki düğme de duruyor)
+- Yeni sürüm çıktığında uygulama arka plandan dönünce otomatik kontrol eder
+
+## ⚠️ Not
+- v1.9.0 ve öncesi sürümlerde 6 saatlik önbellek vardı; bu yüzden yeni sürüm gecikebilir.
+- **Şimdi güncellemek için:** İstatistikler → Güncelleme Kontrol Et
+- v1.7.0’dan eski bir sürümdeysen otomatik güncelleme yoktur; APK’yı elle kurman gerekir.
+- Sürüm 1.9.1 (versionCode 25)
+
+---
+
 # v1.9.0 — Günlük Quiz GitHub Pages'te
 
 ## 🌐 Uzak kaynak
